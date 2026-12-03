@@ -1,0 +1,61 @@
+---
+title: Grafana Cloud and the future of the platform
+last_reviewed_on: 2026-12-03
+review_in: 3 months
+weight: 2
+---
+
+# <%= current_page.data.title %>
+
+The Observability Platform is moving to Grafana Cloud. This page explains what has been decided, what it means for you and what is still to be decided.
+
+## What has been decided
+
+- **Grafana Cloud with a hybrid data model.** The platform will use Grafana Cloud for dashboards and alerting, while your telemetry stays in MoJ AWS accounts.
+- **Timed for Cloud Platform 3 (CP3).** Live services start moving from CP2 to CP3 in June 2027, and Grafana Cloud will support them.
+- **Kubernetes metrics are a goal.** We want to bring Kubernetes metrics into Grafana Cloud so teams can use Kubernetes monitoring. This is an extended goal and has no date yet.
+- **Better vendor support.** We plan to buy Grafana Cloud's Enterprise plan in Q1 2027. This gives the platform team 24/7 support from Grafana Labs and expert help with access and migrations.
+
+## What "hybrid" means
+
+In the hybrid model, your telemetry is not copied into Grafana Cloud.
+
+- Your metrics, logs and other telemetry stay in MoJ AWS accounts, in services such as Amazon Managed Service for Prometheus, OpenSearch and CloudWatch.
+- Grafana Cloud queries that data when you open a dashboard or an alert runs, through a private connection (Private Data Source Connect over AWS PrivateLink). It only sees the results of those queries.
+- CP3's planned approach to collecting telemetry does not change.
+- The compliance archive and the feed to the Security Operations Centre are unchanged.
+- The Grafana Cloud stack is hosted in AWS London.
+
+Grafana Cloud features that work with data held in AWS include dashboards, alerting, Git Sync, Grafana Assistant, incident response and management (IRM) and SLOs.
+
+Some features only work on data stored in Grafana Cloud, so they will not be available for data that stays in AWS. These include Adaptive Telemetry, Logs Drilldown and limiting access to parts of a shared data source by team. Teams and business units are separated by giving each its own data source.
+
+## Timeline
+
+| When | What |
+|:-----|:-----|
+| Now | A Grafana Cloud stack is set up in AWS London using the hybrid model. Amazon Managed Grafana remains the current service |
+| Q1 2027 | The platform team purchases the Grafana Cloud Enterprise plan |
+| June 2027 | Live services start moving from CP2 to CP3 |
+| Not yet dated | Kubernetes metrics in Grafana Cloud |
+
+## What this means for you
+
+**If you use the current platform (Amazon Managed Grafana):** nothing changes now. Keep using the [onboarding](/getting-started/onboarding.html) and [access](/getting-started/accessing.html) guidance. The current offering is intended to be retired in the future, but no retirement date or migration timetable has been announced.
+
+**If your service is moving from CP2 to CP3:** your telemetry stays in AWS, and Grafana Cloud will be used to view and alert on it. We will publish onboarding guidance here as it becomes available.
+
+**If you want to shape what we build:** tell us how your team works through the [discovery](/discovery/get-involved.html).
+
+You do not need to take any action because of this announcement.
+
+## What has not been decided
+
+- When Amazon Managed Grafana is retired.
+- Whether and when any telemetry other than Kubernetes metrics moves into Grafana Cloud.
+- How teams are onboarded to Grafana Cloud.
+- The support and service levels available to teams. The Enterprise plan is a support arrangement between the platform team and Grafana Labs. It does not change how you contact us, and it is not a service level for tenants.
+
+## Getting help
+
+Contact us on Slack via [#ask-observability-platform](https://moj.enterprise.slack.com/archives/C05QXHR697S). Please do not post credentials, sensitive telemetry or restricted architecture details in public documentation.
